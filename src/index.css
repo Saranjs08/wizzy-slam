@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-hand: 'Caveat', cursive;
+    --font-note: 'Patrick Hand', cursive;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0c111d;
+    overflow-x: hidden;
+  }
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-note {
+  font-family: var(--font-note);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-fun {
+  font-family: var(--font-sans);
+}
+
+/* Warm Cream Dot-Grid Journal Paper */
+.dot-grid-paper {
+  background-color: #fbf7ef;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.24) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(217, 119, 6, 0.14);
+}
+
+/* Editorial highlight marker */
+.highlight-coral {
+  background: linear-gradient(104deg, rgba(251, 113, 133, 0) 0%, rgba(251, 113, 133, 0.28) 4%, rgba(253, 186, 116, 0.35) 96%, rgba(251, 113, 133, 0) 100%);
+  padding: 0.05em 0.3em;
+  border-radius: 6px;
+}
+
+/* Craft Sticky Note */
+.sticky-note {
+  box-shadow: 4px 8px 18px rgba(15, 23, 42, 0.14);
+}
+
+/* Polaroid Frame */
+.polaroid-frame {
+  background: #ffffff;
+  padding: 12px 12px 34px 12px;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
+  border: 1px solid #e2e8f0;
+}
+
+/* Kraft Tape Strip */
+.kraft-tape {
+  background: rgba(253, 224, 71, 0.55);
+  border-left: 1px dashed rgba(180, 83, 9, 0.25);
+  border-right: 1px dashed rgba(180, 83, 9, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}

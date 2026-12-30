@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Jan 3, 2027 6:00 PM IST (12:30 UTC) = 1798979400000 ms
+    function isRevealTime() {
+      return request.time.toMillis() >= 1798979400000;
+    }
+
+    // Public counter document (only timestamps, no PII)
+    match /slam_public_stats/{docId} {
+      allow read: if true;
+      allow create: if !isRevealTime() && request.resource.data.keys().hasOnly(['createdAt']);
+      allow update, delete: if request.auth != null;
+    }
+
+    // Slam book submissions
+    match /slam_submissions/{docId} {
+      // Friends can create a new submission ONLY before Jan 3, 6:00 PM IST
+      allow create: if !isRevealTime()
+                    && request.resource.data.approvedForPublicWall == false
+                    && request.resource.data.friendName is string
+                    && request.resource.data.friendName.size() > 0;
+
+      // NO ONE (not even owner) can read submissions until Jan 3, 6:00 PM IST
+      allow read: if isRevealTime() && (
+                    request.auth != null
+                    || (resource.data.publicConsent == true && resource.data.approvedForPublicWall == true)
+                  );
+
+      // Friends can update their own submission before reveal time with matching editCode; owner can approve after reveal
+      allow update: if (request.auth != null && isRevealTime())
+                    || (!isRevealTime()
+                        && resource.data.editCode == request.resource.data.editCode
+                        && request.resource.data.approvedForPublicWall == resource.data.approvedForPublicWall);
+
+      allow delete: if request.auth != null;
+    }
+  }
+}
