@@ -261,12 +261,17 @@ export async function checkDuplicateFriendName(friendName) {
   if (!norm) return false;
 
   if (isFirebaseConfigured && db) {
-    const q = query(
-      collection(db, 'slam_submissions'),
-      where('normalizedName', '==', norm)
-    );
-    const snap = await getDocs(q);
-    return !snap.empty;
+    try {
+      const q = query(
+        collection(db, 'slam_submissions'),
+        where('normalizedName', '==', norm)
+      );
+      const snap = await getDocs(q);
+      return !snap.empty;
+    } catch {
+      // Reads on slam_submissions are locked until Jan 3, 6:00 PM IST
+      return false;
+    }
   }
 
   const list = loadLocalSubmissions();
