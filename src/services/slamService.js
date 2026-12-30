@@ -10,9 +10,8 @@ import {
   orderBy,
   serverTimestamp,
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
-import { auth, db, storage, isFirebaseConfigured } from '../firebase/config';
+import { auth, db, isFirebaseConfigured } from '../firebase/config';
 
 const LOCAL_SUBMISSIONS_KEY = 'wizzys_slam_submissions_v2';
 const OWNER_DEMO_PIN = import.meta.env.VITE_OWNER_PIN || 'WIZZY2026';
@@ -293,13 +292,7 @@ export async function submitSlamBook(payload, photoFile) {
   let photoUrl = payload.photoDataUrl || null;
 
   if (photoFile) {
-    if (isFirebaseConfigured && storage) {
-      const storageRef = ref(storage, `slam_photos/${id}_${photoFile.name}`);
-      await uploadBytes(storageRef, photoFile);
-      photoUrl = await getDownloadURL(storageRef);
-    } else {
-      photoUrl = await fileToCompressedDataUrl(photoFile);
-    }
+    photoUrl = await fileToCompressedDataUrl(photoFile, 600);
   }
 
   const record = {
@@ -360,13 +353,7 @@ export async function findSubmissionForEdit(friendName, editCode) {
 export async function updateSlamBook(id, editCode, payload, photoFile) {
   let photoUrl = payload.photoDataUrl || null;
   if (photoFile) {
-    if (isFirebaseConfigured && storage) {
-      const storageRef = ref(storage, `slam_photos/${id}_${photoFile.name}`);
-      await uploadBytes(storageRef, photoFile);
-      photoUrl = await getDownloadURL(storageRef);
-    } else {
-      photoUrl = await fileToCompressedDataUrl(photoFile);
-    }
+    photoUrl = await fileToCompressedDataUrl(photoFile, 600);
   }
 
   const updates = {
