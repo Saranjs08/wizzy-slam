@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -26,36 +26,100 @@ import {
   fileToCompressedDataUrl,
 } from '../services/slamService';
 
+export const DRAFT_STORAGE_KEY = 'wizzys_slam_draft_v1';
+
+export function loadSavedDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearSavedDraft() {
+  try {
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
+
 export default function SlamBookWizard({
   initialFriendName,
+  initialDraft,
   editingSubmission,
   onCancel,
   onComplete,
   onOpenToolbox,
 }) {
-  const [pageIdx, setPageIdx] = useState(0);
+  const [pageIdx, setPageIdx] = useState(() => initialDraft?.pageIdx || 0);
   const [direction, setDirection] = useState(1);
 
   const [answers, setAnswers] = useState(() => ({
     p1_name: initialFriendName || editingSubmission?.friendName || '',
+    ...(initialDraft?.answers || {}),
     ...(editingSubmission?.answers || {}),
   }));
   const [rapidFire, setRapidFire] = useState(
-    () => editingSubmission?.rapidFire || {}
+    () => editingSubmission?.rapidFire || initialDraft?.rapidFire || {}
   );
   const [selectedReactions, setSelectedReactions] = useState(
-    () => editingSubmission?.selectedReactions || {}
+    () =>
+      editingSubmission?.selectedReactions ||
+      initialDraft?.selectedReactions ||
+      {}
   );
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(
-    editingSubmission?.photoDataUrl || null
+    editingSubmission?.photoDataUrl || initialDraft?.photoPreview || null
   );
   const [signature, setSignature] = useState(
-    editingSubmission?.signature || initialFriendName || ''
+    editingSubmission?.signature ||
+      initialDraft?.signature ||
+      initialFriendName ||
+      ''
   );
   const [publicConsent, setPublicConsent] = useState(
-    editingSubmission?.publicConsent ?? true
+    editingSubmission?.publicConsent ?? initialDraft?.publicConsent ?? true
   );
+
+  // Auto-save draft to browser cache so exiting never loses answers
+  useEffect(() => {
+    if (editingSubmission) return;
+    const draft = {
+      pageIdx,
+      answers,
+      rapidFire,
+      selectedReactions,
+      photoPreview,
+      signature,
+      publicConsent,
+      savedAt: new Date().toISOString(),
+    };
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+    } catch {
+      // If photo exceeds localStorage quota, still preserve all text answers
+      try {
+        localStorage.setItem(
+          DRAFT_STORAGE_KEY,
+          JSON.stringify({ ...draft, photoPreview: null })
+        );
+      } catch {
+        // ignore
+      }
+    }
+  }, [
+    editingSubmission,
+    pageIdx,
+    answers,
+    rapidFire,
+    selectedReactions,
+    photoPreview,
+    signature,
+    publicConsent,
+  ]);
 
   const [reactionToast, setReactionToast] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -193,6 +257,7 @@ export default function SlamBookWizard({
         : await submitSlamBook(payload, photoFile);
 
       clearInterval(msgTimer);
+      if (!editingSubmission) clearSavedDraft();
       soundFX.playFanfare();
       onComplete(saved, Boolean(editingSubmission));
     } catch (err) {
@@ -265,6 +330,10 @@ export default function SlamBookWizard({
             animate={{ width: `${progressPercent}%` }}
             transition={{ duration: 0.4 }}
           />
+        </div>
+        <div className="flex justify-between text-[11px] text-slate-400 mt-1.5">
+          <span>Auto-saved to device cache ✓</span>
+          <span>{progressPercent}% Completed</span>
         </div>
       </div>
 

@@ -28,6 +28,7 @@ function getTimeLeft(endMs) {
 export default function LandingPage({
   stats,
   onStartSlam,
+  onResumeDraft,
   onStartEdit,
   onOpenWall,
   onOpenOwner,
@@ -37,6 +38,19 @@ export default function LandingPage({
   const [nameError, setNameError] = useState('');
   const [sloganIdx, setSloganIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(stats.endMs));
+  const [savedDraft, setSavedDraft] = useState(() => {
+    try {
+      const raw = localStorage.getItem('wizzys_slam_draft_v1');
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const hasContent =
+        Boolean(parsed?.answers && Object.values(parsed.answers).some((v) => String(v || '').trim())) ||
+        Boolean(parsed?.rapidFire && Object.keys(parsed.rapidFire).length > 0);
+      return hasContent ? parsed : null;
+    } catch {
+      return null;
+    }
+  });
   const [showEditModal, setShowEditModal] = useState(false);
   const [editName, setEditName] = useState('');
   const [editCode, setEditCode] = useState('');
@@ -278,6 +292,42 @@ export default function LandingPage({
               <p className="text-sm text-slate-400 mb-5">
                 Enter your name to open Wizzy&apos;s digital slam book and leave your memories &amp; roasts.
               </p>
+
+              {savedDraft && (
+                <div className="mb-5 rounded-2xl bg-amber-300/15 border border-amber-300/40 p-4">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                      💾 Unfinished Draft Saved
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        localStorage.removeItem('wizzys_slam_draft_v1');
+                        setSavedDraft(null);
+                      }}
+                      className="text-[11px] text-slate-400 hover:text-rose-400 underline cursor-pointer"
+                    >
+                      Discard
+                    </button>
+                  </div>
+                  <p className="text-xs text-slate-200 mb-3">
+                    {savedDraft.answers?.p1_name
+                      ? `Welcome back, ${savedDraft.answers.p1_name}! `
+                      : ''}
+                    Continue from Chapter {(savedDraft.pageIdx || 0) + 1} of 8 without losing your answers.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFX.playPageFlip();
+                      onResumeDraft(savedDraft);
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold text-sm transition cursor-pointer"
+                  >
+                    Resume Saved Draft ✍️
+                  </button>
+                </div>
+              )}
 
               <label className="block text-[11px] font-bold uppercase tracking-wider text-orange-400 mb-1.5">
                 Your Name

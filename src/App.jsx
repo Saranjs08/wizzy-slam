@@ -21,6 +21,7 @@ export default function App() {
   const [toolboxOpen, setToolboxOpen] = useState(false);
 
   const [friendName, setFriendName] = useState('');
+  const [resumeDraft, setResumeDraft] = useState(null);
   const [editingSubmission, setEditingSubmission] = useState(null);
   const [completedSubmission, setCompletedSubmission] = useState(null);
   const [wasEdit, setWasEdit] = useState(false);
@@ -51,12 +52,21 @@ export default function App() {
 
   const handleStartSlam = (name) => {
     setFriendName(name);
+    setResumeDraft(null);
+    setEditingSubmission(null);
+    setView('wizard');
+  };
+
+  const handleResumeDraft = (draft) => {
+    setFriendName(draft?.answers?.p1_name || '');
+    setResumeDraft(draft);
     setEditingSubmission(null);
     setView('wizard');
   };
 
   const handleStartEdit = (submission) => {
     setFriendName(submission.friendName);
+    setResumeDraft(null);
     setEditingSubmission(submission);
     setView('wizard');
   };
@@ -115,6 +125,7 @@ export default function App() {
           <LandingPage
             stats={stats}
             onStartSlam={handleStartSlam}
+            onResumeDraft={handleResumeDraft}
             onStartEdit={handleStartEdit}
             onOpenWall={() => setView('wall')}
             onOpenOwner={() => setView('owner')}
@@ -132,6 +143,7 @@ export default function App() {
           {view === 'wizard' && (
             <SlamBookWizard
               initialFriendName={friendName}
+              initialDraft={resumeDraft}
               editingSubmission={editingSubmission}
               onCancel={() => setView('landing')}
               onComplete={handleComplete}
