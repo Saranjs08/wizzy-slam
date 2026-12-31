@@ -12,10 +12,18 @@ const FLOATING_ITEMS = [
 export default function FloatingDecor() {
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-      {/* Soft ambient radial glows */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-orange-500/10 blur-3xl" />
-      <div className="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-rose-500/10 blur-3xl" />
-      <div className="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl" />
+      {/* Vibrant Aurora Ambient Glows + Subtle Grid */}
+      <div
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      <div className="absolute -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-teal-400/20 blur-3xl" />
+      <div className="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-rose-500/20 blur-3xl" />
+      <div className="absolute -bottom-32 left-1/3 w-[28rem] h-[28rem] rounded-full bg-amber-400/15 blur-3xl" />
 
       {FLOATING_ITEMS.map((item, idx) => (
         <motion.div

@@ -79,7 +79,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0c111d] relative overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#0b2530] via-[#17153b] to-[#3a1030] relative overflow-x-hidden">
       <FloatingDecor />
 
       {/* Sleek Editorial Navbar */}
