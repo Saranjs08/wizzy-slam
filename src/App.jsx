@@ -105,9 +105,15 @@ export default function App() {
               soundFX.playPop();
               setView('landing');
             }}
-            className="font-display font-bold text-white text-lg sm:text-xl flex items-center gap-2 hover:text-orange-400 transition cursor-pointer"
+            className="font-display font-bold text-white text-lg sm:text-xl flex items-center gap-2 hover:text-orange-400 transition cursor-pointer text-left"
           >
-            <span>📖</span> WIZZY&apos;S SLAM
+            <span>📖</span>
+            <span className="leading-tight">
+              WIZZY&apos;S SLAM
+              <span className="block text-[10px] font-sans font-semibold text-slate-300 tracking-wider">
+                (Sriii)
+              </span>
+            </span>
           </button>
 
           <div className="flex items-center gap-2">

@@ -125,6 +125,9 @@ export default function LandingPage({
         >
           WIZZY&apos;S <span className="text-orange-400 italic">SLAM</span> 📖
         </motion.h1>
+        <p className="text-sm sm:text-base font-semibold text-slate-300 tracking-widest mt-1">
+          (Sriii)
+        </p>
 
         <p className="font-hand text-2xl sm:text-3xl text-amber-300 mt-3">
           &quot;Enna pathi unakku enna theriyum? Sollitu po! 😂&quot;
