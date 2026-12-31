@@ -337,15 +337,16 @@ export default function SlamBookWizard({
         </div>
       </div>
 
-      {/* Dot-Grid Editorial Page */}
+      {/* Dot-Grid Editorial Page with 3D Page Turn */}
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={currentPage.id}
           custom={direction}
-          initial={{ opacity: 0, x: direction * 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -direction * 50 }}
-          transition={{ duration: 0.28, ease: 'easeOut' }}
+          initial={{ opacity: 0, x: direction * 55, rotateY: direction * 12 }}
+          animate={{ opacity: 1, x: 0, rotateY: 0 }}
+          exit={{ opacity: 0, x: -direction * 55, rotateY: -direction * 12 }}
+          transition={{ duration: 0.32, ease: 'easeOut' }}
+          style={{ transformPerspective: 1200 }}
           className="relative dot-grid-paper rounded-3xl p-5 sm:p-9 text-slate-900"
         >
           {/* Kraft tape */}

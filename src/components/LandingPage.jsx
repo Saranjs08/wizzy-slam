@@ -136,10 +136,13 @@ export default function LandingPage({
 
       {/* Bento Grid Layout */}
       <div className="grid lg:grid-cols-12 gap-7 items-stretch">
-        {/* Left: Warm Cream Editorial Journal Card */}
+        {/* Left: Warm Cream Editorial Journal Card (3D Tilt) */}
         <motion.div
           initial={{ x: -20, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
+          whileHover={{ rotateY: -4, rotateX: 3, y: -4 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+          style={{ transformPerspective: 1000 }}
           className="lg:col-span-6 flex"
         >
           <div className="dot-grid-paper rounded-3xl p-7 sm:p-9 text-slate-900 w-full flex flex-col justify-between relative overflow-hidden">
@@ -284,7 +287,7 @@ export default function LandingPage({
           ) : (
             <form
               onSubmit={handleOpenBook}
-              className="rounded-3xl bg-[#151c2c] border border-slate-800 p-6 sm:p-7 shadow-2xl flex-1 flex flex-col justify-center"
+              className="card-3d rounded-3xl bg-[#151c2c]/95 backdrop-blur-md border border-slate-700/80 p-6 sm:p-7 flex-1 flex flex-col justify-center"
             >
               <h3 className="font-display text-2xl font-bold text-white mb-1">
                 Ready to write, friend? ✍️

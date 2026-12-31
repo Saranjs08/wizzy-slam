@@ -32,14 +32,35 @@
   font-family: var(--font-sans);
 }
 
-/* Warm Cream Dot-Grid Journal Paper */
+/* Warm Cream Dot-Grid Journal Paper with 3D Stacked Pages */
 .dot-grid-paper {
   background-color: #fbf7ef;
   background-image: radial-gradient(rgba(100, 116, 139, 0.24) 1.1px, transparent 1.1px);
   background-size: 20px 20px;
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(217, 119, 6, 0.14);
+    0 6px 0 #e6decb,
+    0 12px 0 #d4c8ae,
+    0 28px 65px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 3D Dark Glass Card */
+.card-3d {
+  box-shadow:
+    0 10px 0 rgba(9, 13, 24, 0.85),
+    0 24px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 3D Perspective Floor Grid */
+.bg-3d-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 114, 182, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(700px) rotateX(62deg) scale(1.8);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 10%, transparent 80%);
 }
 
 /* Editorial highlight marker */
