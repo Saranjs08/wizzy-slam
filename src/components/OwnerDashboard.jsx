@@ -215,11 +215,11 @@ export default function OwnerDashboard({ stats, onBackHome }) {
             <Clock className="w-8 h-8" />
           </div>
           <h2 className="font-display text-3xl font-bold mb-2">
-            Vault Sealed Until Jan 3, 6:00 PM! 🔒
+            Vault Sealed Until End of Jan 4! 🔒
           </h2>
           <p className="text-sm text-slate-400 mb-6">
-            Even you cannot peek at your friends&apos; slams yet, Wizzy! Come back on{' '}
-            <strong className="text-amber-300">Jan 3 at 6:00 PM IST</strong> to read all{' '}
+            Even you cannot peek at your friends&apos; slams yet, Wizzy! Come back after{' '}
+            <strong className="text-amber-300">Jan 4 (11:59 PM IST)</strong> to read all{' '}
             <strong className="text-white">{stats.totalCompleted}</strong> collected slams.
           </p>
           <div className="inline-block px-6 py-3.5 rounded-2xl bg-slate-900 border border-slate-700 font-bold text-xl text-amber-300">

@@ -61,7 +61,7 @@ export default function PublicFriendsWall({ onBackHome }) {
         <p className="font-hand text-2xl text-amber-300">
           {unlocked
             ? "Approved highlights from Wizzy's gang!"
-            : 'Sealed until Jan 3, 6:00 PM IST!'}
+            : 'Sealed until End of Jan 4 IST!'}
         </p>
       </div>
 
@@ -75,7 +75,7 @@ export default function PublicFriendsWall({ onBackHome }) {
           </h3>
           <p className="text-sm text-slate-400 mb-5">
             Nobody—not even Wizzy—can view anyone&apos;s slam book until{' '}
-            <strong className="text-amber-300">Jan 3 at 6:00 PM IST</strong>.
+            <strong className="text-amber-300">Jan 4 ends (11:59 PM IST)</strong>.
           </p>
           <div className="inline-block px-5 py-3 rounded-2xl bg-slate-900 border border-slate-700 font-bold text-lg text-amber-300">
             {days}d : {hours}h : {mins}m : {secs}s

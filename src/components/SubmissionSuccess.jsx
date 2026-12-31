@@ -62,7 +62,7 @@ export default function SubmissionSuccess({ submission, isEdit, onBackHome }) {
             Thank you, {submission.friendName}! 🧡
           </h3>
           <p className="text-sm text-slate-300 max-w-md mx-auto">
-            &quot;Nalla ezhuthunaalum seri, roast panninaalum seri... ellame Jan 3 evening 6:00 PM-ku dhan open aagum! Can&apos;t wait to read it!&quot; — Wizzy
+            &quot;Nalla ezhuthunaalum seri, roast panninaalum seri... ellame Jan 4 mudinjathum dhan open aagum! Can&apos;t wait to read it!&quot; — Wizzy
           </p>
 
           <div className="mt-5 inline-flex items-center gap-3 bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">

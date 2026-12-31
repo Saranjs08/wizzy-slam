@@ -115,7 +115,7 @@ export default function LandingPage({
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-amber-300 font-semibold text-xs tracking-widest uppercase mb-4"
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Closes &amp; Reveals Jan 3, 6:00 PM IST</span>
+          <span>Closes &amp; Reveals End of Jan 4 IST</span>
         </motion.div>
 
         <motion.h1
@@ -235,7 +235,7 @@ export default function LandingPage({
                   : `${timeLeft.days}d ${timeLeft.hours}h`}
               </div>
               <div className="text-[11px] text-slate-400">
-                {stats.isClosed ? 'Jan 3, 6 PM' : `${timeLeft.mins}m ${timeLeft.secs}s`}
+                {stats.isClosed ? 'Jan 4 Ended' : `${timeLeft.mins}m ${timeLeft.secs}s`}
               </div>
             </div>
 
@@ -264,10 +264,10 @@ export default function LandingPage({
           {stats.isClosed ? (
             <div className="rounded-3xl bg-gradient-to-br from-amber-300 to-orange-300 text-slate-950 p-7 shadow-xl">
               <h3 className="font-display text-2xl font-bold mb-2">
-                🎉 JAN 3 REVEAL IS LIVE!
+                🎉 JAN 4 REVEAL IS LIVE!
               </h3>
               <p className="text-sm font-medium mb-5 text-slate-800">
-                Submissions closed on Jan 3 at 6:00 PM! All {stats.totalCompleted} friends&apos; memories are now unlocked to read.
+                Submissions closed after Jan 4! All {stats.totalCompleted} friends&apos; memories are now unlocked to read.
               </p>
               <div className="flex flex-wrap gap-3">
                 <button

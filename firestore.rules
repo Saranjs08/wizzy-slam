@@ -1,9 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Jan 3, 2027 6:00 PM IST (12:30 UTC) = 1798979400000 ms
+    // Jan 4, 2027 11:59:59 PM IST (18:29:59 UTC) = 1799087399000 ms
     function isRevealTime() {
-      return request.time.toMillis() >= 1798979400000;
+      return request.time.toMillis() >= 1799087399000;
     }
 
     // Public counter document (only timestamps, no PII)

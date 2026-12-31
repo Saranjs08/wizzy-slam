@@ -16,8 +16,8 @@ import { auth, db, isFirebaseConfigured } from '../firebase/config';
 const LOCAL_SUBMISSIONS_KEY = 'wizzys_slam_submissions_v2';
 const OWNER_DEMO_PIN = import.meta.env.VITE_OWNER_PIN || 'WIZZY2026';
 
-// Reveal & submission cutoff: Jan 3, 2027 at 6:00 PM IST (12:30 UTC)
-export const REVEAL_TIMESTAMP_ISO = '2027-01-03T18:00:00+05:30';
+// Reveal & submission cutoff: Jan 4, 2027 end of day (11:59:59 PM IST)
+export const REVEAL_TIMESTAMP_ISO = '2027-01-04T23:59:59+05:30';
 export const REVEAL_MS = new Date(REVEAL_TIMESTAMP_ISO).getTime();
 
 export function isRevealUnlocked() {
@@ -264,7 +264,7 @@ export async function getSlamStats() {
     endMs: REVEAL_MS,
     isClosed,
     isRevealed: isClosed,
-    revealDateLabel: 'Jan 3, 6:00 PM IST',
+    revealDateLabel: 'Jan 4, 11:59 PM IST',
   };
 }
 
@@ -281,7 +281,7 @@ export async function checkDuplicateFriendName(friendName) {
       const snap = await getDocs(q);
       return !snap.empty;
     } catch {
-      // Reads on slam_submissions are locked until Jan 3, 6:00 PM IST
+      // Reads on slam_submissions are locked until Jan 4, 11:59 PM IST
       return false;
     }
   }
@@ -293,7 +293,7 @@ export async function checkDuplicateFriendName(friendName) {
 export async function submitSlamBook(payload, photoFile) {
   const stats = await getSlamStats();
   if (stats.isClosed) {
-    throw new Error('Submissions closed on Jan 3 at 6:00 PM! All memories are now revealed.');
+    throw new Error('Submissions closed after Jan 4! All memories are now revealed.');
   }
 
   const norm = normalizeName(payload.friendName);
