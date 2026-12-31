@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   Clock,
+  FileText,
 } from 'lucide-react';
 import { SLAM_PAGES, RAPID_FIRE_PAIRS } from '../data/slamData';
 import { isFirebaseConfigured } from '../firebase/config';
@@ -36,6 +37,7 @@ export default function OwnerDashboard({ stats, onBackHome }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedId, setSelectedId] = useState(null);
   const [activePageTab, setActivePageTab] = useState(0);
+  const [printMode, setPrintMode] = useState('single'); // 'single' | 'all'
 
   useEffect(() => {
     const tick = setInterval(() => {
@@ -102,6 +104,14 @@ export default function OwnerDashboard({ stats, onBackHome }) {
     a.download = `wizzys-slam-memories-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handlePrintPdf = (mode) => {
+    soundFX.playPop();
+    setPrintMode(mode);
+    setTimeout(() => {
+      window.print();
+    }, 120);
   };
 
   const filtered = useMemo(() => {
@@ -231,10 +241,12 @@ export default function OwnerDashboard({ stats, onBackHome }) {
   }
 
   const activePage = SLAM_PAGES[activePageTab] || SLAM_PAGES[0];
+  const printTargets =
+    printMode === 'all' ? submissions : selected ? [selected] : [];
 
   return (
     <div className="relative z-10 max-w-7xl mx-auto px-4 pt-6 pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 bg-[#151c2c] border border-slate-800 rounded-2xl p-4 text-white">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 mb-6 bg-[#151c2c] border border-slate-800 rounded-2xl p-4 text-white">
         <div className="flex items-center gap-3">
           <button
             onClick={onBackHome}
@@ -253,11 +265,27 @@ export default function OwnerDashboard({ stats, onBackHome }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {selected && (
+            <button
+              onClick={() => handlePrintPdf('single')}
+              className="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5" /> Save Friend PDF
+            </button>
+          )}
+          {submissions.length > 0 && (
+            <button
+              onClick={() => handlePrintPdf('all')}
+              className="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5" /> Save All PDF
+            </button>
+          )}
           <button
             onClick={handleExportJson}
             className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" /> Export All
+            <Download className="w-3.5 h-3.5" /> Export JSON
           </button>
           <button
             onClick={handleLogout}
@@ -268,7 +296,7 @@ export default function OwnerDashboard({ stats, onBackHome }) {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-6">
+      <div className="no-print grid lg:grid-cols-12 gap-6">
         <div className="lg:col-span-4 space-y-3">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -452,6 +480,102 @@ export default function OwnerDashboard({ stats, onBackHome }) {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Printable Scrapbook PDF View (Preserves exact dot-grid UI theme) */}
+      <div className="print-only space-y-8">
+        {printTargets.map((friend, fIdx) => (
+          <div
+            key={friend.id}
+            className={
+              fIdx < printTargets.length - 1 ? 'print-page-break' : ''
+            }
+          >
+            <div className="dot-grid-paper rounded-3xl p-8 text-slate-900 border border-amber-300">
+              <div className="border-b-2 border-dashed border-slate-300 pb-4 mb-6 flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-widest text-orange-600">
+                    WIZZY&apos;S SLAM (Sriii) • Memory Archive
+                  </div>
+                  <h2 className="font-hand text-5xl font-bold text-slate-900 mt-1">
+                    {friend.friendName}&apos;s Slam Book 📖
+                  </h2>
+                </div>
+                <div className="text-right text-xs text-slate-600">
+                  <div>Signed: {friend.signature}</div>
+                  <div>{new Date(friend.createdAt).toLocaleDateString()}</div>
+                </div>
+              </div>
+
+              {friend.photoDataUrl && (
+                <div className="mb-6 flex justify-center">
+                  <div className="polaroid-frame max-w-xs">
+                    <img
+                      src={friend.photoDataUrl}
+                      alt={`${friend.friendName} memory`}
+                      className="w-full h-48 object-cover"
+                    />
+                    <p className="font-hand text-xl text-center text-slate-700 mt-2">
+                      Memory with {friend.friendName} ❤️
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-6">
+                {SLAM_PAGES.map((page) => (
+                  <div
+                    key={page.id}
+                    style={{ breakInside: 'avoid' }}
+                    className="rounded-2xl bg-white/95 border border-slate-200 p-5"
+                  >
+                    <h3 className="font-display text-lg font-bold text-slate-900 mb-3 border-b border-slate-200 pb-1.5">
+                      CHAPTER {page.number} – {page.title} {page.emoji}
+                    </h3>
+
+                    {page.hasVibeStamps &&
+                      friend.selectedReactions?.vibeStamp && (
+                        <div className="mb-3 inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-900 text-xs font-bold">
+                          Vibe Stamp: {friend.selectedReactions.vibeStamp}
+                        </div>
+                      )}
+
+                    {page.isRapidFire && (
+                      <div className="grid grid-cols-3 gap-2 mb-3">
+                        {RAPID_FIRE_PAIRS.map((pair) => (
+                          <div
+                            key={pair.id}
+                            className="rounded-lg bg-amber-50 border border-amber-200 p-2 text-xs"
+                          >
+                            <div className="text-slate-500">
+                              {pair.left} / {pair.right}
+                            </div>
+                            <div className="font-bold text-slate-900">
+                              ⚡ {friend.rapidFire?.[pair.id] || '—'}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      {page.questions.map((q) => (
+                        <div key={q.id} className="text-sm">
+                          <span className="font-bold text-orange-700">
+                            {q.label}{' '}
+                          </span>
+                          <span className="font-note text-base text-slate-900">
+                            {friend.answers?.[q.id] || '—'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -99,6 +99,34 @@
   animation: gradientShift 14s ease infinite;
 }
 
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #fbf7ef !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
 /* Editorial highlight marker */
 .highlight-coral {
   background: linear-gradient(104deg, rgba(251, 113, 133, 0) 0%, rgba(251, 113, 133, 0.28) 4%, rgba(253, 186, 116, 0.35) 96%, rgba(251, 113, 133, 0) 100%);
