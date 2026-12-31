@@ -200,19 +200,31 @@ function generateEditCode() {
   return `WIZ-${num}`;
 }
 
-export async function fileToCompressedDataUrl(file, maxWidth = 800) {
+export async function fileToCompressedDataUrl(file, maxWidth = 600) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const scale = Math.min(1, maxWidth / img.width);
+        let width = Math.min(maxWidth, img.width);
+        let height = Math.round((img.height * width) / img.width);
         const canvas = document.createElement('canvas');
-        canvas.width = img.width * scale;
-        canvas.height = img.height * scale;
         const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.78));
+
+        // Adaptively compress so base64 stays well under Firestore's 1MB limit
+        let quality = 0.75;
+        let dataUrl = '';
+        for (let attempt = 0; attempt < 4; attempt++) {
+          canvas.width = width;
+          canvas.height = height;
+          ctx.drawImage(img, 0, 0, width, height);
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+          if (dataUrl.length <= 450000) break;
+          quality = Math.max(0.4, quality - 0.15);
+          width = Math.round(width * 0.8);
+          height = Math.round(height * 0.8);
+        }
+        resolve(dataUrl);
       };
       img.onerror = reject;
       img.src = e.target.result;
@@ -321,9 +333,13 @@ export async function submitSlamBook(payload, photoFile) {
       ...record,
       serverCreatedAt: serverTimestamp(),
     });
-    await setDoc(doc(db, 'slam_public_stats', id), {
-      createdAt: record.createdAt,
-    });
+    try {
+      await setDoc(doc(db, 'slam_public_stats', id), {
+        createdAt: record.createdAt,
+      });
+    } catch {
+      // Non-fatal if stats counter write fails
+    }
   } else {
     const list = loadLocalSubmissions();
     list.unshift(record);

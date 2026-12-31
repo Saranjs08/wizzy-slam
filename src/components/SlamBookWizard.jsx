@@ -107,8 +107,8 @@ export default function SlamBookWizard({
   const handlePhotoChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      setErrorMsg('Photo size 5MB-kku kulla irukkanum machi!');
+    if (file.size > 20 * 1024 * 1024) {
+      setErrorMsg('Photo size 20MB-kku kulla irukkanum machi!');
       return;
     }
     setPhotoFile(file);
@@ -164,7 +164,15 @@ export default function SlamBookWizard({
     }, 900);
 
     try {
-      const friendName = (answers.p1_name || initialFriendName || '').trim();
+      const friendName = (
+        answers.p1_name ||
+        initialFriendName ||
+        signature ||
+        ''
+      ).trim();
+      if (!friendName) {
+        throw new Error('Please enter your name on Page 1 before submitting!');
+      }
       const payload = {
         friendName,
         answers,
@@ -188,9 +196,12 @@ export default function SlamBookWizard({
       soundFX.playFanfare();
       onComplete(saved, Boolean(editingSubmission));
     } catch (err) {
+      console.error('Slam submit error:', err);
       clearInterval(msgTimer);
       setSubmitting(false);
-      setErrorMsg(err.message || 'Submission failed! Try again.');
+      setErrorMsg(
+        err?.message || err?.code || 'Submission failed! Check your internet & try again.'
+      );
       soundFX.playBoing();
     }
   };
