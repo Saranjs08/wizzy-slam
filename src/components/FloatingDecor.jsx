@@ -49,11 +49,11 @@ export default function FloatingDecor() {
       <div className="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-rose-500/20 blur-3xl" />
       <div className="absolute -bottom-24 left-1/3 w-[28rem] h-[28rem] rounded-full bg-amber-400/15 blur-3xl" />
 
-      {/* 3D Shaded Floating Spheres */}
+      {/* 3D Shaded Floating Spheres (Subtle & Clean at Edges) */}
       {FLOATING_3D_ORBS.map((orb, idx) => (
         <motion.div
           key={`orb-${idx}`}
-          className={`absolute rounded-full opacity-55 shadow-[0_25px_50px_rgba(0,0,0,0.6)] ${orb.size}`}
+          className={`absolute rounded-full opacity-30 shadow-[0_25px_50px_rgba(0,0,0,0.45)] ${orb.size}`}
           style={{
             left: orb.x,
             top: orb.y,

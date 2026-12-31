@@ -225,7 +225,7 @@ export default function LandingPage({
         >
           {/* Stats Bento Row */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-[#151c2c] border border-slate-800 p-4">
+            <div className="card-3d rounded-2xl bg-[#151c2c]/90 backdrop-blur-xl border border-white/10 p-4">
               <div className="flex items-center gap-1.5 text-orange-400 text-[11px] font-bold uppercase mb-1">
                 <Clock className="w-3.5 h-3.5" /> Timer
               </div>
@@ -239,7 +239,7 @@ export default function LandingPage({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#151c2c] border border-slate-800 p-4">
+            <div className="card-3d rounded-2xl bg-[#151c2c]/90 backdrop-blur-xl border border-white/10 p-4">
               <div className="flex items-center gap-1.5 text-emerald-400 text-[11px] font-bold uppercase mb-1">
                 <Users className="w-3.5 h-3.5" /> Filled
               </div>
@@ -249,7 +249,7 @@ export default function LandingPage({
               <div className="text-[11px] text-slate-400">Friends wrote</div>
             </div>
 
-            <div className="rounded-2xl bg-[#151c2c] border border-slate-800 p-4">
+            <div className="card-3d rounded-2xl bg-[#151c2c]/90 backdrop-blur-xl border border-white/10 p-4">
               <div className="flex items-center gap-1.5 text-amber-300 text-[11px] font-bold uppercase mb-1">
                 <Calendar className="w-3.5 h-3.5" /> Today
               </div>
@@ -348,9 +348,9 @@ export default function LandingPage({
 
               <motion.button
                 whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+                whileTap={{ scale: 0.99 }}
                 type="submit"
-                className="w-full mt-2 py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold text-base shadow-lg shadow-orange-500/20 hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-3d-orange w-full mt-2 py-4 px-6 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold text-base hover:opacity-95 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <BookOpen className="w-5 h-5" />
                 Open My Slam Book

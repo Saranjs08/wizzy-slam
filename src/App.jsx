@@ -82,41 +82,43 @@ export default function App() {
     <div className="min-h-screen bg-gradient-to-br from-[#0b2530] via-[#17153b] to-[#3a1030] relative overflow-x-hidden">
       <FloatingDecor />
 
-      {/* Sleek Editorial Navbar */}
-      <header className="relative z-20 max-w-6xl mx-auto px-4 pt-5 flex items-center justify-between">
-        <button
-          onClick={() => {
-            soundFX.playPop();
-            setView('landing');
-          }}
-          className="font-display font-bold text-white text-lg sm:text-xl flex items-center gap-2 hover:text-orange-400 transition cursor-pointer"
-        >
-          <span>📖</span> WIZZY&apos;S SLAM
-        </button>
-
-        <div className="flex items-center gap-2.5">
+      {/* Sleek 3D Floating Glass Navbar */}
+      <header className="relative z-20 max-w-6xl mx-auto px-4 pt-4">
+        <div className="rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 px-4 sm:px-5 py-3 flex items-center justify-between shadow-lg">
           <button
             onClick={() => {
               soundFX.playPop();
-              setToolboxOpen(true);
+              setView('landing');
             }}
-            className="px-3.5 py-1.5 rounded-full bg-orange-500 hover:bg-orange-400 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow transition cursor-pointer"
+            className="font-display font-bold text-white text-lg sm:text-xl flex items-center gap-2 hover:text-orange-400 transition cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5" /> Fun Box
+            <span>📖</span> WIZZY&apos;S SLAM
           </button>
 
-          <button
-            onClick={toggleMute}
-            className="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer"
-            title={muted ? 'Unmute SFX' : 'Mute SFX'}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-          >
-            {muted ? (
-              <VolumeX className="w-4 h-4 text-rose-400" />
-            ) : (
-              <Volume2 className="w-4 h-4 text-amber-300" />
-            )}
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => {
+                soundFX.playPop();
+                setToolboxOpen(true);
+              }}
+              className="px-3.5 py-1.5 rounded-full bg-orange-500 hover:bg-orange-400 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow transition cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" /> Fun Box
+            </button>
+
+            <button
+              onClick={toggleMute}
+              className="p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 text-white border border-white/10 transition cursor-pointer"
+              title={muted ? 'Unmute SFX' : 'Mute SFX'}
+              aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            >
+              {muted ? (
+                <VolumeX className="w-4 h-4 text-rose-400" />
+              ) : (
+                <Volume2 className="w-4 h-4 text-amber-300" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 

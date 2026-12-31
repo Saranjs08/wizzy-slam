@@ -55,12 +55,31 @@
 /* 3D Perspective Floor Grid */
 .bg-3d-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 114, 182, 0.16) 1px, transparent 1px);
-  background-size: 48px 48px;
-  transform: perspective(700px) rotateX(62deg) scale(1.8);
+    linear-gradient(to right, rgba(94, 234, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 146, 60, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(800px) rotateX(64deg) scale(1.8);
   transform-origin: center bottom;
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 10%, transparent 80%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75) 5%, transparent 72%);
+}
+
+/* Tactile 3D Button Bevel */
+.btn-3d-orange {
+  box-shadow: 0 5px 0 #c2410c, 0 12px 24px rgba(249, 115, 22, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-3d-orange:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #c2410c, 0 6px 12px rgba(249, 115, 22, 0.2);
+}
+
+.btn-3d-dark {
+  box-shadow: 0 4px 0 #020617, 0 10px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-3d-dark:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #020617;
 }
 
 /* Editorial highlight marker */

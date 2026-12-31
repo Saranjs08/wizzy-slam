@@ -623,7 +623,7 @@ export default function SlamBookWizard({
               <button
                 type="button"
                 onClick={handleNext}
-                className="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base inline-flex items-center gap-2 shadow-lg transition cursor-pointer"
+                className="btn-3d-dark px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base inline-flex items-center gap-2 cursor-pointer"
               >
                 Next Page <ArrowRight className="w-4 h-4" />
               </button>
