@@ -82,6 +82,23 @@
   box-shadow: 0 2px 0 #020617;
 }
 
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-bg {
+  background-size: 220% 220%;
+  animation: gradientShift 14s ease infinite;
+}
+
 /* Editorial highlight marker */
 .highlight-coral {
   background: linear-gradient(104deg, rgba(251, 113, 133, 0) 0%, rgba(251, 113, 133, 0.28) 4%, rgba(253, 186, 116, 0.35) 96%, rgba(251, 113, 133, 0) 100%);

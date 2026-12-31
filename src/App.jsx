@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
-import { Volume2, VolumeX, Sparkles } from 'lucide-react';
-import FloatingDecor from './components/FloatingDecor';
+import { Volume2, VolumeX, Sparkles, Palette } from 'lucide-react';
+import FloatingDecor, { ANIMATED_THEMES } from './components/FloatingDecor';
 import LandingPage from './components/LandingPage';
 import { getSlamStats } from './services/slamService';
 import { soundFX } from './utils/soundEffects';
@@ -19,6 +19,10 @@ export default function App() {
   const [view, setView] = useState('landing');
   const [muted, setMuted] = useState(false);
   const [toolboxOpen, setToolboxOpen] = useState(false);
+  const [themeKey, setThemeKey] = useState(
+    () => localStorage.getItem('wizzys_theme_v1') || 'aurora'
+  );
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
 
   const [friendName, setFriendName] = useState('');
   const [resumeDraft, setResumeDraft] = useState(null);
@@ -78,12 +82,23 @@ export default function App() {
     setView('success');
   };
 
+  const activeTheme = ANIMATED_THEMES[themeKey] || ANIMATED_THEMES.aurora;
+
+  const selectTheme = (key) => {
+    soundFX.playPop();
+    setThemeKey(key);
+    localStorage.setItem('wizzys_theme_v1', key);
+    setThemeMenuOpen(false);
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0b2530] via-[#17153b] to-[#3a1030] relative overflow-x-hidden">
-      <FloatingDecor />
+    <div
+      className={`min-h-screen animate-gradient-bg ${activeTheme.bgClass} relative overflow-x-hidden transition-colors duration-700`}
+    >
+      <FloatingDecor themeKey={themeKey} />
 
       {/* Sleek 3D Floating Glass Navbar */}
-      <header className="relative z-20 max-w-6xl mx-auto px-4 pt-4">
+      <header className="relative z-30 max-w-6xl mx-auto px-4 pt-4">
         <div className="rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 px-4 sm:px-5 py-3 flex items-center justify-between shadow-lg">
           <button
             onClick={() => {
@@ -95,7 +110,41 @@ export default function App() {
             <span>📖</span> WIZZY&apos;S SLAM
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            {/* Animated Theme Switcher */}
+            <div className="relative">
+              <button
+                onClick={() => {
+                  soundFX.playPop();
+                  setThemeMenuOpen((o) => !o);
+                }}
+                className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs inline-flex items-center gap-1.5 border border-white/15 transition cursor-pointer"
+                title="Switch Animated Theme"
+              >
+                <Palette className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden sm:inline">{activeTheme.label}</span>
+              </button>
+
+              {themeMenuOpen && (
+                <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-[#151c2c]/95 backdrop-blur-xl border border-white/15 p-1.5 shadow-2xl z-50">
+                  {Object.values(ANIMATED_THEMES).map((t) => (
+                    <button
+                      key={t.id}
+                      onClick={() => selectTheme(t.id)}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
+                        themeKey === t.id
+                          ? 'bg-orange-500 text-white'
+                          : 'text-slate-200 hover:bg-white/10'
+                      }`}
+                    >
+                      <span>{t.emoji}</span>
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <button
               onClick={() => {
                 soundFX.playPop();
